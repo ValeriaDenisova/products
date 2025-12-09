@@ -1,17 +1,26 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import { createRoot } from "react-dom/client";
+import { generateCode } from "./utils.js";
+import App from "./app.js";
+import Store from "./store.js";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const store = new Store({
+  list: [
+    { code: generateCode(), title: "Название товара", price: 100.0 },
+    { code: generateCode(), title: "Книга про React", price: 770 },
+    { code: generateCode(), title: "Конфета", price: 33 },
+    { code: generateCode(), title: "Трактор", price: 7955320 },
+    { code: generateCode(), title: "Телефон iPhone XIXV", price: 120000 },
+    { code: generateCode(), title: "Карандаши цветные", price: 111 },
+    { code: generateCode(), title: "Товар сюрприз", price: 0 },
+  ],
+  basket: [],
+});
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+const root = createRoot(document.getElementById("root"));
+
+store.subscribe(() => {
+  root.render(<App store={store} />);
+});
+
+// Первый рендер приложения
+root.render(<App store={store} />);
